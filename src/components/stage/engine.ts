@@ -83,6 +83,7 @@ export function startStage(div: HTMLElement, animate: boolean) {
   bindPoints('aSeed', variations, seeds);
 
   const pose = { time: 0, yaw: 0 };
+  const scroll = { p: 0 };
   const point = { x: 0, y: 0, strength: 0 };
   let raf = 0;
   let inView = true;
@@ -111,8 +112,10 @@ export function startStage(div: HTMLElement, animate: boolean) {
     const worldPerPixel = 2 * 1.5287 / bounds.height;
     const x = frame.left + frame.width / 2 - bounds.left - bounds.width / 2;
     const y = bounds.height / 2 - (frame.top + frame.height / 2 - bounds.top);
-    gl.uniform3f(placement, x * worldPerPixel, y * worldPerPixel, frame.width / bounds.height);
-    gl.uniformMatrix3fv(rotation, false, multiply(roll, multiply(rx(ringPitch + point.y * 0.15), ry(pose.yaw + point.x * 0.15))));
+    const sp = animate ? Math.min(1, Math.max(0, -bounds.top / bounds.height)) : 0;
+    scroll.p = sp;
+    gl.uniform3f(placement, x * worldPerPixel, (y + sp * bounds.height * 0.18) * worldPerPixel, (frame.width / bounds.height) * (1 - sp * 0.35));
+    gl.uniformMatrix3fv(rotation, false, multiply(roll, multiply(rx(ringPitch + sp * 1.0 + point.y * 0.15), ry(pose.yaw + sp * 2.4 + point.x * 0.15))));
     gl.uniform3f(pointer, point.x, point.y, point.strength);
     gl.uniform1f(time, pose.time);
     gl.uniform1f(aspect, width / height);
@@ -166,7 +169,11 @@ export function startStage(div: HTMLElement, animate: boolean) {
   resize.observe(div);
   resize.observe(ringFrame);
 
+  const onScroll = () => redraw();
+  if (animate) addEventListener('scroll', onScroll, { passive: true });
+
   const dispose = () => {
+    removeEventListener('scroll', onScroll);
     if (disposed) return;
     disposed = true;
     cancelAnimationFrame(raf);

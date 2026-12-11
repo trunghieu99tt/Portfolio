@@ -1,161 +1,35 @@
-.experience {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: start;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
+.timeline { --date-width: 9rem; --rail-gap: var(--spacing-4); --rail-x: calc(var(--date-width) + var(--rail-gap)); position: relative; margin: 0; padding: 0; list-style: none; }
+.timeline::before, .timeline::after { position: absolute; inset-block: 0.7rem 0; inset-inline-start: var(--rail-x); width: 1px; content: ''; }
+.timeline::before { background: var(--color-border); }
+.timeline::after { background: var(--color-primary); transform-origin: top; transform: scaleY(var(--rail-progress, 1)); }
 
-.jobs,
-.timeline {
-  padding: 0;
-  list-style: none;
-}
+.milestone { position: relative; display: grid; grid-template-columns: var(--date-width) minmax(0, 1fr); gap: calc(2 * var(--rail-gap)); padding-bottom: var(--spacing-5); }
+.milestone:last-child { padding-bottom: 0; }
+.milestone::before { position: absolute; inset-block-start: 0.55rem; inset-inline-start: var(--rail-x); width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--color-bg); border: 1px solid var(--color-border-strong); transform: translateX(calc(-50% + 0.5px)); content: ''; z-index: 1; }
+.work::before { width: 0.55rem; height: 0.55rem; inset-block-start: 0.5rem; background: var(--color-primary); border-color: var(--color-primary); }
 
-.jobs {
-  display: grid;
-  gap: var(--spacing-3);
-}
+.dates, .organization { font-size: var(--font-size-caption); line-height: var(--line-height-snug); }
+.dates { white-space: nowrap; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.timelineWhen { padding-top: 0.35rem; text-align: right; }
+.organization { margin-top: var(--spacing-1); color: var(--color-text-tertiary); }
 
-.job {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--spacing-4);
-  padding: var(--spacing-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
+.card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--spacing-4); padding: var(--spacing-3) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); transition: border-color var(--transition-base); }
+.card:hover { border-color: var(--color-primary); }
+.card img { width: 2.5rem; height: 2.5rem; padding: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; object-fit: contain; }
+.card h3 { font-size: var(--font-size-lg); letter-spacing: -0.01em; }
+.role { margin-top: 2px; color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-snug); }
 
-.job img {
-  width: 3.25rem;
-  height: 3.25rem;
-  padding: var(--spacing-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: #fff;
-  object-fit: contain;
-}
+.timelineDetails { padding-top: 0.2rem; }
+.timelineDetails h3 { font-size: var(--font-size-title); }
+.timelineDetails p { margin-top: var(--spacing-1); max-width: 52ch; color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-snug); }
 
-.job h3 {
-  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
-  letter-spacing: -0.02em;
-}
-
-.dates,
-.organization {
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-snug);
-}
-
-.dates {
-  color: var(--color-primary);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.job .dates {
-  margin-top: var(--spacing-1);
-}
-
-.role,
-.jobDescription {
-  margin-top: var(--spacing-2);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-snug);
-}
-
-.jobDescription {
-  display: none;
-}
-
-.timeline {
-  --date-width: 10rem;
-  --rail-gap: var(--spacing-4);
-  --rail-x: calc(var(--date-width) + var(--rail-gap));
-  position: relative;
-  margin: 0;
-}
-
-.timeline::before {
-  position: absolute;
-  inset-block: 0.55rem 0;
-  inset-inline-start: var(--rail-x);
-  width: 1px;
-  background: var(--color-border-strong);
-  content: '';
-}
-
-.milestone {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--date-width) minmax(0, 1fr);
-  gap: calc(2 * var(--rail-gap));
-  padding-bottom: var(--spacing-6);
-}
-
-.milestone:last-child {
-  padding-bottom: 0;
-}
-
-.milestone::before {
-  position: absolute;
-  inset-block-start: 0.34rem;
-  inset-inline-start: var(--rail-x);
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  transform: translateX(calc(-50% + 0.5px));
-  content: '';
-}
-
-.timelineWhen {
-  text-align: right;
-}
-
-.organization {
-  margin-top: var(--spacing-1);
-  color: var(--color-text-tertiary);
-}
-
-.timelineDetails h3 {
-  font-size: var(--font-size-title);
-}
-
-.timelineDetails p {
-  margin-top: var(--spacing-1);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-snug);
-}
+/* Scroll reveal, only when JS has armed it */
+:global([data-armed]) .milestone { opacity: 0; transform: translateY(16px); transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.7,.2,1); }
+:global([data-armed]) .milestone:global([data-in]) { opacity: 1; transform: none; }
 
 @media (max-width: 820px) {
-  .experience {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-8);
-  }
-
-  .jobDescription {
-    display: block;
-  }
-
-  .timeline {
-    --rail-x: 0.25rem;
-  }
-
-  .milestone {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-1);
-    padding-inline-start: var(--spacing-6);
-  }
-
-  .workMilestone {
-    display: none;
-  }
-
-  .timelineWhen {
-    text-align: left;
-  }
+  .timeline { --rail-x: 0.25rem; }
+  .milestone { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-1); padding-inline-start: var(--spacing-6); }
+  .timelineWhen { padding-top: 0; text-align: left; }
 }
+@media (prefers-reduced-motion: reduce) { :global([data-armed]) .milestone { opacity: 1; transform: none; transition: none; } }
