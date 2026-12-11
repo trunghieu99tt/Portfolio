@@ -1,0 +1,85 @@
+/* ---------- shared ---------- */
+.lineStroke { stroke: var(--fig-line); }
+
+/* ---------- split ordered ---------- */
+.cell { fill: var(--fig-soft); stroke: var(--fig-line); stroke-width: 1.5; }
+.soCurve { fill: none; stroke: var(--fig-accent); stroke-width: 1.75; }
+.soNode { fill: var(--fig-accent); }
+@keyframes redraw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+/* ---------- robin hood ---------- */
+.rhGhost { fill: none; stroke: var(--fig-accent); stroke-width: 1.25; stroke-dasharray: 3 4; opacity: 0.5; }
+.rhBar { fill: var(--fig-accent); transform-box: fill-box; transform-origin: bottom; }
+@keyframes settle {
+  0%, 12% { transform: scaleY(var(--b)); opacity: var(--o0); }
+  100% { transform: scaleY(1); }
+}
+
+/* ---------- seg cache ---------- */
+.seg { fill: none; stroke: var(--fig-line); stroke-width: 1.5; }
+@keyframes gone { to { opacity: 0; } }
+@keyframes refill { from { opacity: 0; transform: scale(0.4); } to { opacity: var(--o); transform: scale(1); } }
+.scOld { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- tiny lfu ---------- */
+.tlHit { transform-box: fill-box; transform-origin: center; }
+.tlRing { fill: none; stroke: var(--fig-ink); stroke-width: 1.75; transform-box: fill-box; transform-origin: center; }
+@keyframes light { to { opacity: 1; } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+
+/* ---------- cuckoo ---------- */
+.cuSlot { fill: var(--fig-soft); stroke: var(--fig-line); stroke-width: 1.5; }
+.cuArrow { fill: none; stroke: var(--fig-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+
+/* ---------- paxos ---------- */
+.pxLine { stroke: var(--fig-line); stroke-width: 1.5; }
+.pxEnd { fill: var(--fig-soft); stroke: var(--fig-ink); stroke-width: 1.75; }
+.pxOn { fill: var(--fig-accent); stroke: var(--fig-accent); stroke-width: 1.75; }
+.pxOff { fill: var(--fig-soft); stroke: var(--fig-accent); stroke-width: 1.75; }
+.pxDot { fill: var(--fig-ink); opacity: 0; }
+@keyframes travel {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+/* ---------- card hover (motion only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-card]:hover) .soCurve,
+  :global([data-card]:focus-within) .soCurve {
+    animation: redraw 0.7s ease-out calc(var(--i) * 60ms) backwards;
+  }
+  :global([data-card]:hover) .rhBar,
+  :global([data-card]:focus-within) .rhBar {
+    animation: settle 1.4s ease-in-out calc(var(--i) * 30ms) backwards;
+  }
+  :global([data-card]:hover) .scOld,
+  :global([data-card]:focus-within) .scOld {
+    animation:
+      gone 0.2s ease forwards,
+      refill 0.3s ease-out calc(0.7s + var(--i) * 70ms) both;
+  }
+  :global([data-card]:hover) .tlHit,
+  :global([data-card]:focus-within) .tlHit {
+    animation:
+      light 0.3s ease-out calc(var(--i) * 0.35s) forwards,
+      pulse 0.5s ease-in-out calc(var(--i) * 0.35s);
+  }
+  :global([data-card]:hover) .tlRing,
+  :global([data-card]:focus-within) .tlRing {
+    animation: pulse 0.5s ease-in-out calc(var(--i) * 0.35s);
+  }
+  .cuA, .cuB { transition: transform 0.8s ease-in-out; }
+  :global([data-card]:hover) .cuA,
+  :global([data-card]:focus-within) .cuA { transform: translate(180px, 30px); }
+  :global([data-card]:hover) .cuB,
+  :global([data-card]:focus-within) .cuB { transform: translate(-180px, -30px); }
+  :global([data-card]:hover) .pxDot,
+  :global([data-card]:focus-within) .pxDot {
+    animation: travel 0.8s ease-in-out var(--dl) backwards;
+  }
+}

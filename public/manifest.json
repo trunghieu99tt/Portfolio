@@ -1,6 +1,6 @@
 {
-  "short_name": "Rikikudo",
-  "name": "Nguyen Trung Hieu Portfolio",
+  "short_name": "Hieu Nguyen",
+  "name": "Trung Hieu (Elliot) Nguyen",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#fbfaf6",
+  "background_color": "#fbfaf6"
 }

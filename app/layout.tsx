@@ -1,71 +1,63 @@
-import type { Metadata } from 'next';
-import Script from 'next/script';
-import { DataProvider } from '../src/contexts/DataContext';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'swiper/css';
-import 'swiper/css/bundle';
-import '../src/sass/main.scss';
-import './globals.css';
+import type { Metadata, Viewport } from 'next'
+import Link from 'next/link'
+import ThemeToggle from '@/components/ThemeToggle'
+import { name, shortName } from '@/lib/site'
+import './globals.css'
+import styles from './shell.module.css'
 
-export const metadata: Metadata = {
-    title: 'Nguyen Trung Hieu - Portfolio',
-    description: 'Personal portfolio website of Trung Hieu (Elliot) Nguyen - Software Engineer',
-    icons: {
-        icon: '/favicon.ico',
-        apple: '/logo192.png',
-    },
-    manifest: '/manifest.json',
-};
+const title = `${name} - Senior Backend Engineer`
+const description = 'Backend engineer building and writing about databases and distributed systems.'
 
-export default function RootLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
-    return (
-        <html lang="en">
-            <head>
-                <Script
-                    src="https://kit.fontawesome.com/3700045882.js"
-                    crossOrigin="anonymous"
-                    strategy="beforeInteractive"
-                />
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin='anonymous' />
-                <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
-                <link rel="icon" href="/favicon.ico" />
-                <meta name="description" content="Personal portfolio website of Trung Hieu (Elliot) Nguyen - Software Engineer" />
-                <meta name="author" content="Trung Hieu (Elliot) Nguyen" />
-                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-                <meta name="robots" content="index, follow" />
-                <meta name="googlebot" content="index, follow" />
-            </head>
-            <body>
-                <DataProvider>
-                    {children}
-                </DataProvider>
-                <Script
-                    src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"
-                    strategy="afterInteractive"
-                />
-                <Script
-                    src="https://cdnjs.cloudflare.com/ajax/libs/parallax/3.1.0/parallax.min.js"
-                    strategy="afterInteractive"
-                />
-                <Script
-                    src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.2.0/lazysizes.min.js"
-                    strategy="afterInteractive"
-                />
-                <Script
-                    src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"
-                    strategy="afterInteractive"
-                />
-                <Script
-                    src="https://cdn.splitbee.io/sb.js"
-                    strategy="afterInteractive"
-                />
-            </body>
-        </html>
-    );
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbfaf6' },
+    { media: '(prefers-color-scheme: dark)', color: '#151614' },
+  ],
 }
 
+export const metadata: Metadata = {
+  metadataBase: new URL('https://www.hieunt.me'),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  icons: { icon: '/favicon.ico', apple: '/logo192.png' },
+  manifest: '/manifest.json',
+  openGraph: { type: 'website', url: '/', siteName: shortName, title, description },
+  twitter: { card: 'summary', title, description },
+}
+
+const themeInit = `(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}})();`
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        <div className={styles.page}>
+          <a href="#main" className={styles.skip}>Skip to content</a>
+          <header data-ground className={styles.header}>
+            <Link href="/" className={styles.brand}><span className={styles.mark} aria-hidden /><span className={styles.brandText}>{shortName}</span></Link>
+            <nav className={styles.nav} aria-label="Primary">
+              <a href="#work">Experience</a>
+              <a href="#writing">Writing</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <div className={styles.tools}><ThemeToggle /></div>
+          </header>
+          <main id="main" tabIndex={-1} className={styles.main}>{children}</main>
+          <footer data-ground className={styles.footer}>
+            <div className={styles.footerInner}>
+              <p>© {new Date().getFullYear()} {shortName}</p>
+            </div>
+          </footer>
+        </div>
+      </body>
+    </html>
+  )
+}
