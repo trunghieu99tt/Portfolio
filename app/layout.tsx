@@ -2,8 +2,11 @@ import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import ThemeToggle from '@/components/ThemeToggle'
 import { name, shortName } from '@/lib/site'
+import { JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import styles from './shell.module.css'
+
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap' })
 
 const title = `${name} - Senior Backend Engineer`
 const description = 'Backend engineer building and writing about databases and distributed systems.'
@@ -14,7 +17,7 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#fbfaf6' },
-    { media: '(prefers-color-scheme: dark)', color: '#151614' },
+    { media: '(prefers-color-scheme: dark)', color: '#101914' },
   ],
 }
 
@@ -33,7 +36,7 @@ const themeInit = `(function(){try{var t=localStorage.getItem('theme')||(matchMe
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={mono.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

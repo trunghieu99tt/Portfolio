@@ -15,6 +15,10 @@ export function ParticleStage({ className }: { className?: string }) {
       if (animate && intro?.length) {
         gsap.from(intro, { y: 14, duration: 0.7, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' });
       }
+      const words = stage.closest('[data-stage]')?.querySelectorAll('[data-word]');
+      if (animate && words?.length) {
+        gsap.from(words, { yPercent: 115, rotate: 4, duration: 1, stagger: 0.09, ease: 'expo.out', clearProps: 'transform' });
+      }
       return startStage(stage, animate);
     });
     return () => motion.revert();

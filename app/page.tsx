@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Reveal from '@/components/Reveal'
 import GlowGroup from '@/components/GlowGroup'
 import WorkExperience from '@/components/WorkExperience'
 import { ParticleStage } from '@/components/stage/ParticleStage'
@@ -24,12 +25,15 @@ const certificationImages: Record<string, string> = {
   'AWS Certified Solutions Architect – Professional': '/images/badges/aws-sa-pro.png',
 }
 
-function Section({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
+function Section({ id, index, title, action, children }: { id: string; index: string; title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={styles.section}>
       <div className={styles.wrap}>
         <div className={styles.head}>
-          <h2 id={`${id}-title`}>{title}</h2>
+          <div>
+            <span className={styles.index} aria-hidden>{index}</span>
+            <h2 id={`${id}-title`}>{title}</h2>
+          </div>
           {action}
         </div>
         {children}
@@ -42,34 +46,49 @@ export default async function Home() {
   const [posts, portfolio] = await Promise.all([getLatestPosts(5), getFirebasePortfolio()])
   const [latest, ...more] = posts
   const { timeline, email, contact, awards, certifications } = portfolio
+  const jobs = timeline?.filter((t) => /^(grab|nab vietnam|sotatek|microsoft)$/i.test(t.companyName)) ?? []
+  const firstYear = Math.min(...jobs.map((j) => Number(j.timeStart.match(/\d{4}/)?.[0] ?? NaN)).filter(Number.isFinite))
   return (
     <>
+      <Reveal />
       <section data-stage data-ground data-enter aria-labelledby="hero-title" className={styles.hero}>
         <ParticleStage className={styles.stageCanvas} />
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           <div>
+            <p data-hero-enter className={styles.eyebrow}><span className={styles.pulse} aria-hidden />Backend and distributed systems</p>
             <h1 id="hero-title">
-              {lines.map((line, index) => (
-                <span key={line} data-hero-enter>{index > 0 && ' '}{line}</span>
+              {lines.map((line) => (
+                <span key={line} aria-label={line}>
+                  {line.split(' ').map((word, i) => (
+                    <span key={`${word}${i}`} className={styles.mask} aria-hidden>
+                      <span data-word className={styles.word}>{word}</span>
+                    </span>
+                  ))}
+                </span>
               ))}
             </h1>
             <p data-hero-enter className={styles.intro}>{intro}</p>
-            <a data-hero-enter href={blogUrl} className={styles.btn} {...ext(blogUrl)}>Read the blog</a>
+            <div data-hero-enter className={styles.actions}>
+              <a href={blogUrl} className={styles.btn} {...ext(blogUrl)}>Read the blog</a>
+              <a href="#work" className={styles.ghost}>See experience</a>
+            </div>
           </div>
           <div data-ring-frame className={styles.heroVisual}><HashRingFallback className={styles.heroFallback} /></div>
         </div>
+        <a href="#work" aria-label="Scroll to experience" className={styles.cue}><span /></a>
       </section>
 
       <div className={styles.sheet}>
         <Section
           id="work"
+          index="01"
           title="Experience and education"
           action={<a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className={styles.all}>View CV (PDF)</a>}
         >
           {timeline ? <WorkExperience timeline={timeline} /> : <p>Experience is currently unavailable.</p>}
         </Section>
 
-        <Section id="writing" title="Writing" action={<a href={blogUrl} className={styles.all} {...ext(blogUrl)}>All articles</a>}>
+        <Section id="writing" index="02" title="Writing" action={<a href={blogUrl} className={styles.all} {...ext(blogUrl)}>All articles</a>}>
           {latest && (
             <GlowGroup className={styles.posts}>
               <article data-glow data-ground className={`${styles.glow} ${styles.latest}`}>
@@ -90,7 +109,7 @@ export default async function Home() {
         </Section>
 
         {(awards || certifications) && (
-          <Section id="awards" title="Awards and certificates">
+          <Section id="awards" index="03" title="Awards and certificates">
             {awards && (
               <ul className={styles.awards}>
                 {awards.map((a) => (

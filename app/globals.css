@@ -28,11 +28,15 @@
 :root {
   color-scheme: light;
   --font-family: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 
   --font-size-caption: 0.8125rem;
   --font-size-sm: 0.875rem;
   --font-size-title: 1.0625rem;
   --font-size-lg: 1.125rem;
+  --font-size-h3-lg: clamp(1.75rem, 2.8vw, 2.5rem);
+  --font-size-h2: clamp(2rem, 3.4vw, 2.75rem);
+  --font-size-stat: clamp(2rem, 3.5vw, 3.5rem);
 
   --line-height-tight: 1.2;
   --line-height-snug: 1.375;
@@ -60,7 +64,8 @@
   --page-gutter-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
   --page-gutter-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
   --max-width-content: 1216px;
-  --header-height: 88px;
+  --header-height: 72px;
+  --sheet-radius: 32px;
 
   --color-bg: #fbfaf6;
   --color-bg-subtle: #f2f0e8;
@@ -77,9 +82,12 @@
   --color-ground: #163f2c;
   --color-on-ground: #f6f3e9;
   --color-on-ground-soft: #c9dbcf;
+  --color-on-ground-bright: #fff;
+  --color-header: #0f2a1d;
   --color-ground-line: #3f6d56;
   --color-ground-accent: #a9e0bf;
   --color-surface: #fffefb;
+  --color-accent: var(--color-primary);
   --color-primary-bg: #e4f1e9;
   --color-tint: #b7d9c4;
   --color-border-strong: #cfcabb;
@@ -96,9 +104,9 @@
 @media screen {
   [data-theme='dark'] {
     color-scheme: dark;
-    --color-bg: #151614;
-    --color-bg-subtle: #1e201d;
-    --color-border: #34372f;
+    --color-bg: #101914;
+    --color-bg-subtle: #17221b;
+    --color-border: #2a3a30;
 
     --color-text: #f1efe8;
     --color-text-secondary: #cfcbbf;
@@ -110,10 +118,10 @@
     --color-on-primary: #151614;
     --color-ground: #12281c;
     --color-ground-line: #2c4f3c;
-    --color-surface: #1a1c19;
+    --color-surface: #16211a;
     --color-primary-bg: #1d3a2b;
     --color-tint: #2f6b4a;
-    --color-border-strong: #454940;
+    --color-border-strong: #3b4d41;
     --color-link: #8fd8ae;
     --color-link-hover: #b4e6c8;
     --color-now: var(--color-primary);
@@ -203,3 +211,6 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+body::after { content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+@media print { body::after { display: none; } }
